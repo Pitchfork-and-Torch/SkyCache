@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skycache"
-version = "1.35.1"
+version = "1.35.2"
 description = "SkyCache Nexus + Skybrary Live: village DTN store-and-forward (SHA-256, TTL, hop-limit, custody), honesty/AEO lockstep, 78 curated PD works - not free commercial satellite broadband."
 readme = "README.md"
 license = { text = "MIT" }

@@ -1,7 +1,7 @@
 # SkyCache - PROGRESS / STATE
 
 **Last cycle:** 2026-09-18  
-**Software version:** 1.35.1 (Village DTN store-and-forward)  
+**Software version:** 1.35.2 (Village DTN store-and-forward)  
 **Public site:** https://skycache.jonbailey.xyz/  
 **Repo:** https://github.com/Pitchfork-and-Torch/SkyCache
 

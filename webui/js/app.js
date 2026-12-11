@@ -1,6 +1,15 @@
 /* SkyCache Nexus PWA - receive-only hub UI (not commercial broadband) */
 (function () {
   const LANGS = ["en", "fr", "es", "ar", "sw", "hi", "pt"];
+  const LANG_NAMES = {
+    en: "English",
+    fr: "French",
+    es: "Spanish",
+    ar: "Arabic",
+    sw: "Swahili",
+    hi: "Hindi",
+    pt: "Portuguese",
+  };
   const READER_BM_KEY = "skycache_reader_bookmarks";
   const READER_FS_KEY = "skycache_reader_fs";
   const READER_FS_MIN = 1.0;
@@ -111,6 +120,8 @@
       b.type = "button";
       b.textContent = code.toUpperCase();
       b.className = code === state.lang ? "active" : "";
+      b.setAttribute("aria-pressed", code === state.lang ? "true" : "false");
+      b.setAttribute("aria-label", LANG_NAMES[code] || code);
       b.addEventListener("click", async () => {
         state.lang = code;
         localStorage.setItem("skycache_lang", code);
@@ -167,7 +178,11 @@
         "Open written knowledge - public domain samples. Not a complete archive. Not free commercial internet."
       );
     }
-    if ($("libSearch")) $("libSearch").placeholder = t("lib_search_ph", "Search Skybrary works...");
+    if ($("libSearch")) {
+      const libPh = t("lib_search_ph", "Search Skybrary works...");
+      $("libSearch").placeholder = libPh;
+      if ($("libSearchLabel")) $("libSearchLabel").textContent = libPh;
+    }
     // capabilities chip optional
     if (state.capsSummary && $("meshChip")) {
       /* leave mesh chip; capabilities in admin */
@@ -227,8 +242,20 @@
         "Position saved on this device"
       );
     }
-    if ($("readerPrev")) $("readerPrev").setAttribute("title", t("reader_prev", "Previous work"));
-    if ($("readerNext")) $("readerNext").setAttribute("title", t("reader_next", "Next work"));
+    if ($("readerPrev")) {
+      const prevLabel = t("reader_prev", "Previous work");
+      $("readerPrev").setAttribute("title", prevLabel);
+      $("readerPrev").setAttribute("aria-label", prevLabel);
+    }
+    if ($("readerNext")) {
+      const nextLabel = t("reader_next", "Next work");
+      $("readerNext").setAttribute("title", nextLabel);
+      $("readerNext").setAttribute("aria-label", nextLabel);
+    }
+    if ($("readerChapPrev")) $("readerChapPrev").setAttribute("aria-label", t("reader_chap_prev", "Previous chapter"));
+    if ($("readerChapNext")) $("readerChapNext").setAttribute("aria-label", t("reader_chap_next", "Next chapter"));
+    if ($("readerPagePrev")) $("readerPagePrev").setAttribute("aria-label", t("reader_page_prev", "Previous page"));
+    if ($("readerPageNext")) $("readerPageNext").setAttribute("aria-label", t("reader_page_next", "Next page"));
     if ($("readerFontDown")) $("readerFontDown").setAttribute("aria-label", t("reader_font_down", "Smaller text"));
     if ($("readerFontUp")) $("readerFontUp").setAttribute("aria-label", t("reader_font_up", "Larger text"));
     if ($("reqTitle")) $("reqTitle").textContent = t("request_content", "Request content");
@@ -242,7 +269,11 @@
     if ($("meshTitle")) $("meshTitle").textContent = t("mesh_status", "Mesh & traffic");
     if ($("boardTitle")) $("boardTitle").textContent = t("boards", "Village boards");
     if ($("boardSend")) $("boardSend").textContent = t("post_board", "Post to board");
-    if ($("searchBox")) $("searchBox").placeholder = t("search_ph", "Search library...");
+    if ($("searchBox")) {
+      const searchPh = t("search_ph", "Search library...");
+      $("searchBox").placeholder = searchPh;
+      if ($("searchLabel")) $("searchLabel").textContent = searchPh;
+    }
     if ($("searchTitle")) $("searchTitle").textContent = t("search_results", "Search results");
     const meshEl = $("meshChip");
     if (meshEl) {
@@ -533,11 +564,17 @@
       if (el) el.classList.toggle("hidden", k !== name);
     });
     document.body.classList.toggle("reader-mode", name === "reader");
-    $("navHome").classList.toggle("active", name === "home" || name === "category" || name === "search");
-    $("navMsg").classList.toggle("active", name === "messages");
-    if ($("navReq")) $("navReq").classList.toggle("active", name === "request");
-    if ($("navBoard")) $("navBoard").classList.toggle("active", name === "board");
-    if ($("navLib")) $("navLib").classList.toggle("active", name === "library" || name === "reader");
+    function markNav(el, on) {
+      if (!el) return;
+      el.classList.toggle("active", on);
+      if (on) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    }
+    markNav($("navHome"), name === "home" || name === "category" || name === "search");
+    markNav($("navMsg"), name === "messages");
+    markNav($("navReq"), name === "request");
+    markNav($("navBoard"), name === "board");
+    markNav($("navLib"), name === "library" || name === "reader");
   }
 
   /* - -  Reader bookmarks (local only, no PII cloud) - -  */

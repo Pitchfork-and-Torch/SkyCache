@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1220" />
   <meta name="description" content="SkyCache Nexus - local knowledge mesh and store-and-forward portal (not free commercial broadband)" />
+  <meta property="og:title" content="SkyCache Nexus" />
+  <meta property="og:description" content="Local knowledge mesh and store-and-forward portal. Receive-only satellite. Not free commercial broadband." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SkyCache Nexus" />
+  <meta name="twitter:description" content="Local knowledge mesh and store-and-forward portal. Receive-only satellite. Not free commercial broadband." />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/static/icons/icon.svg" />
@@ -41,14 +47,16 @@
     <button type="button" class="btn" id="onboardSkip" style="margin-top:0.5rem">Skip</button>
   </div>
 
-  <div class="lang-row" id="langRow" aria-label="Language"></div>
+  <div class="lang-row" id="langRow" role="group" aria-label="Language"></div>
 
   <div class="list" style="padding-top:0.5rem">
+    <label class="sr-only" for="searchBox" id="searchLabel">Search library</label>
     <input id="searchBox" type="search" placeholder="Search library..."
       style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;width:100%" />
   </div>
 
-  <main id="viewHome">
+  <main id="appMain">
+  <section id="viewHome">
     <section id="phoneDemoCard" class="phone-demo-card" aria-label="Phone offline demos">
       <h2 id="phoneDemoTitle">No cell plan? Save demos here</h2>
       <p id="phoneDemoBody">
@@ -77,22 +85,22 @@
     <div class="grid" id="categoryGrid"></div>
     <h2 class="section-title" id="recentTitle">Recent</h2>
     <div class="list" id="recentList"></div>
-  </main>
+  </section>
 
-  <main id="viewCategory" class="hidden">
+  <section id="viewCategory" class="hidden">
     <div class="toolbar">
       <button type="button" class="btn" id="backHome">← Back</button>
     </div>
     <h2 class="section-title" id="catTitle">Category</h2>
     <div class="list" id="catList"></div>
-  </main>
+  </section>
 
-  <main id="viewSearch" class="hidden">
+  <section id="viewSearch" class="hidden">
     <h2 class="section-title" id="searchTitle">Search results</h2>
     <div class="list" id="searchList"></div>
-  </main>
+  </section>
 
-  <main id="viewLibrary" class="hidden">
+  <section id="viewLibrary" class="hidden">
     <h2 class="section-title" id="libTitle">Skybrary</h2>
     <p id="libLead" style="color:#94a3b8;padding:0 1rem;font-size:0.9rem">
       Open written knowledge - public domain samples. Not a complete archive. Not free commercial internet.
@@ -103,22 +111,23 @@
       </a>
     </div>
     <div class="list" style="padding-top:0">
+      <label class="sr-only" for="libSearch" id="libSearchLabel">Search Skybrary works</label>
       <input id="libSearch" type="search" placeholder="Search Skybrary works..."
         style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;width:100%" />
     </div>
-    <div class="lang-row" id="libFacets" aria-label="Subjects"></div>
+    <div class="lang-row" id="libFacets" role="group" aria-label="Subjects"></div>
     <div class="list" id="libList"></div>
-  </main>
+  </section>
 
-  <main id="viewReader" class="hidden">
+  <section id="viewReader" class="hidden">
     <div class="reader-toolbar">
       <button type="button" class="btn" id="readerBack">← Back</button>
-      <button type="button" class="btn" id="readerPrev" title="Previous work">‹</button>
-      <button type="button" class="btn" id="readerNext" title="Next work">›</button>
-      <button type="button" class="btn" id="readerChapPrev" title="Previous chapter">Ch−</button>
-      <button type="button" class="btn" id="readerChapNext" title="Next chapter">Ch+</button>
-      <button type="button" class="btn" id="readerPagePrev" title="Previous page">Pg−</button>
-      <button type="button" class="btn" id="readerPageNext" title="Next page">Pg+</button>
+      <button type="button" class="btn" id="readerPrev" title="Previous work" aria-label="Previous work">‹</button>
+      <button type="button" class="btn" id="readerNext" title="Next work" aria-label="Next work">›</button>
+      <button type="button" class="btn" id="readerChapPrev" title="Previous chapter" aria-label="Previous chapter">Ch−</button>
+      <button type="button" class="btn" id="readerChapNext" title="Next chapter" aria-label="Next chapter">Ch+</button>
+      <button type="button" class="btn" id="readerPagePrev" title="Previous page" aria-label="Previous page">Pg−</button>
+      <button type="button" class="btn" id="readerPageNext" title="Next page" aria-label="Next page">Pg+</button>
       <button type="button" class="btn" id="readerPaginate" title="Toggle paginated view" aria-pressed="false">Pages</button>
       <button type="button" class="btn" id="readerFontDown" aria-label="Smaller text">A−</button>
       <button type="button" class="btn" id="readerFontUp" aria-label="Larger text">A+</button>
@@ -141,40 +150,49 @@
       <a id="readerSave" class="btn primary" href="#" download>Save file</a>
       <span class="chip" id="readerBookmarkHint">Position saved on this device</span>
     </div>
-  </main>
+  </section>
 
-  <main id="viewMessages" class="hidden">
+  <section id="viewMessages" class="hidden">
     <h2 class="section-title" id="msgTitle">Community notes</h2>
     <div class="list" id="msgList"></div>
     <form id="msgForm" class="list" style="gap:0.5rem">
-      <input id="msgAuthor" placeholder="Name" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="msgAuthor">Name</label>
+      <input id="msgAuthor" placeholder="Name" autocomplete="name" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="msgSubject">Subject</label>
       <input id="msgSubject" placeholder="Subject" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="msgBody">Message</label>
       <textarea id="msgBody" placeholder="Message" rows="3" style="padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9"></textarea>
       <button type="submit" class="btn primary" id="msgSend">Queue note</button>
     </form>
-  </main>
+  </section>
 
-  <main id="viewBoard" class="hidden">
+  <section id="viewBoard" class="hidden">
     <h2 class="section-title" id="boardTitle">Village boards</h2>
     <div class="lang-row" id="boardTabs"></div>
     <div class="list" id="boardList"></div>
     <form id="boardForm" class="list" style="gap:0.5rem">
+      <label class="sr-only" for="boardSelect">Board</label>
       <select id="boardSelect" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9"></select>
-      <input id="boardAuthor" placeholder="Name" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="boardAuthor">Name</label>
+      <input id="boardAuthor" placeholder="Name" autocomplete="name" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="boardPostTitle">Title</label>
       <input id="boardPostTitle" placeholder="Title" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="boardBody">Post</label>
       <textarea id="boardBody" placeholder="Post" rows="3" style="padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9"></textarea>
       <button type="submit" class="btn primary" id="boardSend">Post to board</button>
     </form>
-  </main>
+  </section>
 
-  <main id="viewRequest" class="hidden">
+  <section id="viewRequest" class="hidden">
     <h2 class="section-title" id="reqTitle">Request content</h2>
     <p id="reqLead" style="color:#94a3b8;padding:0 1rem;font-size:0.95rem">
       Queue an open-content pack for the next USB mule or legal gateway pull.
       Emergency and health requests go first. Not commercial internet.
     </p>
     <form id="reqForm" class="list" style="gap:0.5rem">
+      <label class="sr-only" for="reqPackage">Package id</label>
       <input id="reqPackage" placeholder="Package id (e.g. health-ors-001)" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9" />
+      <label class="sr-only" for="reqPriority">Priority</label>
       <select id="reqPriority" style="min-height:48px;padding:0.6rem;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#f1f5f9">
         <option value="health">Health</option>
         <option value="education" selected>Education</option>
@@ -188,6 +206,7 @@
     </form>
     <h2 class="section-title" id="meshTitle">Mesh &amp; traffic</h2>
     <pre id="meshPanel" style="margin:0 1rem;background:#121a2b;padding:1rem;border-radius:12px;overflow:auto;color:#94a3b8;font-size:0.8rem;max-height:14rem"></pre>
+  </section>
   </main>
 
   <div id="passportSheet" class="passport-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="passportTitle">
@@ -200,13 +219,15 @@
     </div>
   </div>
 
-  <footer class="app-footer">
-    <button type="button" class="active" data-nav="home" id="navHome">Home</button>
-    <button type="button" data-nav="library" id="navLib">Library</button>
-    <button type="button" data-nav="board" id="navBoard">Board</button>
-    <button type="button" data-nav="messages" id="navMsg">Notes</button>
-    <button type="button" data-nav="request" id="navReq">Request</button>
-    <a href="/admin" id="navAdmin">Admin</a>
+  <footer>
+    <nav class="app-footer" aria-label="Sections">
+      <button type="button" class="active" data-nav="home" id="navHome" aria-current="page">Home</button>
+      <button type="button" data-nav="library" id="navLib">Library</button>
+      <button type="button" data-nav="board" id="navBoard">Board</button>
+      <button type="button" data-nav="messages" id="navMsg">Notes</button>
+      <button type="button" data-nav="request" id="navReq">Request</button>
+      <a href="/admin" id="navAdmin">Admin</a>
+    </nav>
   </footer>
 
   <script src="/static/js/app.js"></script>

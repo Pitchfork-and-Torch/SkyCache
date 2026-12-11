@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.35.2 - Portal polish (2026-12-10)
+
+The local portal names its search and form fields, shows a keyboard focus outline, and wraps the bottom bar on a narrow phone. A hub update reaches phones while the node is reachable. The saved portal still opens when the phone is offline. The features card prints 1.35.2. Village DTN behavior is unchanged. Not Starlink. Not RFC 9171.
+
+### Fixes
+- Accessible names on search, notes, boards, and content requests
+- Visible focus outlines on buttons, links, and fields
+- Bottom bar wraps instead of running off a narrow screen
+- Portal shell loads from the hub when it is up, and from the saved copy when it is not
+- QR hint text on the operator page meets contrast
+- Manifest description uses a plain hyphen
+
+### Rails held
+- Receive-only satellite RF. ISM mesh TX is not satellite TX.
+- RX doctor fail-closed still rejects Starlink / uplink / unknown modes.
+- No dish Mbps, no invented throughput slogans.
+
 ## 1.35.1 - Card refresh (2026-10-11)
 
 The features infographic and public stamps print 1.35.1.

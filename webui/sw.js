@@ -1,5 +1,5 @@
 /* Minimal service worker: shell + recently read /content for offline re-read */
-const CACHE = "skycache-shell-v2";
+const CACHE = "skycache-shell-v3";
 const CONTENT_CACHE = "skycache-content-v1";
 const SHELL = ["/", "/static/css/app.css", "/static/js/app.js", "/static/i18n/en.json"];
 
@@ -44,8 +44,38 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App shell: cache-first with network fallback
+  // Shell (portal HTML, CSS, JS, icons): network first so a hub update
+  // reaches phones, then the saved copy when the hub is unreachable.
+  // Do not cache mule downloads under /handoff.
+  const path = url.pathname;
+  const shell =
+    path === "/" ||
+    path === "/admin" ||
+    path === "/manifest.webmanifest" ||
+    path === "/sw.js" ||
+    path.startsWith("/static/");
+  if (!shell) return;
+
   event.respondWith(
-    caches.match(event.request).then((hit) => hit || fetch(event.request).catch(() => caches.match("/")))
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE).then((c) => c.put(event.request, clone));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(event.request).then((hit) => {
+          if (hit) return hit;
+          return caches.match("/").then((home) => {
+            if (home) return home;
+            return new Response("Offline", {
+              status: 503,
+              headers: { "Content-Type": "text/plain; charset=utf-8" },
+            });
+          });
+        })
+      )
   );
 });
