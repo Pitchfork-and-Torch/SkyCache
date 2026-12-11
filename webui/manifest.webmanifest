@@ -1,7 +1,7 @@
 {
   "name": "SkyCache",
   "short_name": "SkyCache",
-  "description": "Offline community satellite content hub — receive-only knowledge fabric, not free commercial broadband",
+  "description": "Offline community satellite content hub - receive-only knowledge fabric, not free commercial broadband",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1220",

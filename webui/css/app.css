@@ -242,7 +242,7 @@ header.app-header {
 .btn.primary { background: #0369a1; border-color: #38bdf8; }
 .btn.danger { background: #7f1d1d; border-color: #f87171; }
 
-footer.app-footer {
+.app-footer {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -250,11 +250,12 @@ footer.app-footer {
   background: rgba(11, 18, 32, 0.95);
   border-top: 1px solid #1e293b;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.5rem;
 }
-footer.app-footer a, footer.app-footer button {
+.app-footer a, .app-footer button {
   min-height: 44px;
   min-width: 44px;
   padding: 0.5rem 0.9rem;
@@ -266,7 +267,7 @@ footer.app-footer a, footer.app-footer button {
   font-weight: 600;
   cursor: pointer;
 }
-footer.app-footer a.active, footer.app-footer button.active { color: var(--accent); }
+.app-footer a.active, .app-footer button.active { color: var(--accent); }
 
 .hidden { display: none !important; }
 .admin-grid {
@@ -495,6 +496,38 @@ body.reader-mode {
 .reader-chapters .chip.active {
   border-color: #2dd4bf;
   color: #5eead4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+@media (max-width: 420px) {
+  body { padding-bottom: 7.5rem; }
+  .app-footer a,
+  .app-footer button {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.85rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

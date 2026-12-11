@@ -10,8 +10,8 @@
 - RX: https://skycache.jonbailey.xyz/rx/
 - Developers: https://skycache.jonbailey.xyz/developers/
 - Software: https://github.com/Pitchfork-and-Torch/SkyCache
-- Latest: v1.35.1
-- Version: software 1.35.1
+- Latest: v1.35.2
+- Version: software 1.35.2
 - Status: Village DTN store-and-forward - 78 curated PD works; RX doctor legal_receive_only is fail-closed; not medical advice
 - Email: skycache@jonbailey.xyz
 

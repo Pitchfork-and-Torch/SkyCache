@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SkyCache 1.35.1 Village DTN features card. ASCII text only."""
+"""SkyCache Village DTN features card. Version comes from the package. ASCII text only."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +9,15 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "infographic.png"
 W, H = 1600, 900
+
+
+def package_version() -> str:
+    """Read this repo's version, not another copy installed on the machine."""
+    init = ROOT / "skycache" / "__init__.py"
+    for line in init.read_text(encoding="utf-8").splitlines():
+        if line.startswith("__version__"):
+            return line.split("=", 1)[1].strip().strip('"').strip("'")
+    raise SystemExit("skycache/__init__.py has no __version__")
 
 
 def font(size: int, bold: bool = False):
@@ -40,7 +49,7 @@ def main() -> None:
         d.line([(x, 0), (x, 8)], fill=(int(40 + 80 * t), int(180 + 40 * (1 - t)), 210))
     d.rounded_rectangle((48, 48, W - 48, H - 48), radius=28, fill=(14, 22, 34), outline=(40, 90, 110), width=2)
     d.text((88, 88), "SKYCACHE", font=font(22), fill=(90, 200, 210))
-    d.text((88, 130), "Village DTN  1.35.1", font=font(60, True), fill=(232, 244, 248))
+    d.text((88, 130), f"Village DTN  {package_version()}", font=font(60, True), fill=(232, 244, 248))
     d.text((88, 214), "Receive-only open knowledge. Not Starlink. Not RFC 9171.", font=font(26), fill=(150, 180, 190))
     cards = [
         ("Store", "Payload SHA-256, TTL, hop-limit, custody."),
@@ -54,7 +63,7 @@ def main() -> None:
         d.rounded_rectangle((x, y, x + 680, y + 150), radius=18, fill=(18, 32, 48), outline=(50, 110, 130))
         d.text((x + 28, y + 28), title, font=font(28, True), fill=(120, 220, 210))
         d.text((x + 28, y + 78), body, font=font(22), fill=(210, 225, 230))
-    d.text((88, 800), "skycache.jonbailey.xyz   |   MIT   |   card 2026-10-11", font=font(20), fill=(120, 150, 160))
+    d.text((88, 800), "skycache.jonbailey.xyz   |   MIT   |   card 2026-12-10", font=font(20), fill=(120, 150, 160))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)
     print(f"wrote {OUT}")

@@ -2,7 +2,9 @@
 
 **One project.** Field runtime (SkyCache / Nexus) + civilizational open archive (Skybrary) share one repo, one legal spine, one site.
 
-**As of v1.35.1 (Village DTN):** the public features card prints 1.35.1. DTN behavior is unchanged from 1.35.0. store-and-forward bundles carry payload SHA-256, TTL, hop-limit, and custody. USB mule v2 rejects tamper. `skycache dtn` + `/api/dtn/*` are the operator surface. Sim hop-forward only. Not Starlink. Not RFC 9171. Advertised version, README badges, and `llms.txt` stay lockstep. RX doctor `legal_receive_only` remains fail-closed (v1.34.1). Not free commercial satellite broadband. No invented Mbps. See `docs/AEO.md`.
+**As of v1.35.2:** the local portal names its fields, shows keyboard focus, and wraps the bottom bar on a narrow phone. The portal shell refreshes when the hub is reachable and still opens offline. The features card prints 1.35.2. Village DTN behavior is unchanged from 1.35.0. Not Starlink. Not RFC 9171.
+
+**As of v1.35.1 (Village DTN):** the public features card printed 1.35.1. DTN behavior is unchanged from 1.35.0. store-and-forward bundles carry payload SHA-256, TTL, hop-limit, and custody. USB mule v2 rejects tamper. `skycache dtn` + `/api/dtn/*` are the operator surface. Sim hop-forward only. Not Starlink. Not RFC 9171. Advertised version, README badges, and `llms.txt` stay lockstep. RX doctor `legal_receive_only` remains fail-closed (v1.34.1). Not free commercial satellite broadband. No invented Mbps. See `docs/AEO.md`.
 
 **As of v1.34.2 (Honesty / AEO):** advertised version, README badges, and `llms.txt` stay lockstep. Portal serves `/llms.txt` + honesty flags on `/api/health`. RX doctor `legal_receive_only` remains fail-closed (v1.34.1). Not free commercial satellite broadband. No invented Mbps. See `docs/AEO.md`.
 

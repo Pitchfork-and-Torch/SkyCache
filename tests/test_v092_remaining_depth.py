@@ -84,3 +84,16 @@ def test_webui_has_pagination_controls():
     assert "column" in css or "columns" in css
     assert "togglePagination" in js
     assert "readerPageNavigate" in js
+
+
+def test_portal_names_fields_and_refreshes_shell():
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "webui" / "index.html").read_text(encoding="utf-8")
+    sw = (root / "webui" / "sw.js").read_text(encoding="utf-8")
+    assert 'for="searchBox"' in html
+    assert 'for="msgAuthor"' in html
+    assert 'for="reqPackage"' in html
+    assert "<main id=\"appMain\">" in html
+    assert "network first" in sw
+    assert "skycache-shell-v3" in sw
+    assert "/handoff" in sw

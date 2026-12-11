@@ -19,9 +19,9 @@ Partner printable disaster drill: [`docs/disaster-drill-printable.html`](docs/di
 > **Legal (non-negotiable):** SkyCache is **receive-only** for satellite/RF reception and only targets **unencrypted free-to-air**, public, or **openly licensed** content. Mesh transmit uses **unlicensed/ISM** Wi-Fi (and optional regional LoRa for control). It is **not** free Starlink/OneWeb/commercial VSAT broadband, and it will not help decrypt paid services. Operators must check local spectrum and Wi-Fi regulations. Full policy: [`docs/legal-ethics.md`](docs/legal-ethics.md).
 
 [![Live](https://img.shields.io/badge/live-skycache.jonbailey.xyz-111111)](https://skycache.jonbailey.xyz)
-![Version](https://img.shields.io/badge/version-1.35.1-0b1220)
+![Version](https://img.shields.io/badge/version-1.35.2-0b1220)
 
-![SkyCache 1.35.1 Village DTN. Receive-only, not Starlink.](docs/infographic.png)
+![SkyCache 1.35.2 Village DTN. Receive-only, not Starlink.](docs/infographic.png)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Status](https://img.shields.io/badge/status-Phase%204%20Nexus-blue)
@@ -208,7 +208,8 @@ Details: [`docs/architecture.md`](docs/architecture.md)  |  Mesh field guide: [`
 | **1.34 Software Mission Seal** | Honest 100% software meter: BLE GATT sim, power Wh calibrate, soak protocols, partner tabletop, `skycache mission` - [CHANGELOG](CHANGELOG.md) |
 | **1.34.1 RX fail-closed** | RX doctor `legal_receive_only` rejects Starlink / uplink / unknown modes - [CHANGELOG](CHANGELOG.md) |
 | **1.34.2 Honesty / AEO** | Version badges, repo+portal `llms.txt`, advertised-version lockstep, receive-only honesty (not free commercial satellite broadband); no invented Mbps - [CHANGELOG](CHANGELOG.md) |
-| **1.35.1 Village DTN** | Village store-and-forward: payload SHA-256, TTL, hop-limit, custody, integrity-gated USB mule, mesh hop-forward sim (`skycache dtn`); not Starlink; not RFC 9171 - **current** - [CHANGELOG](CHANGELOG.md) |
+| **1.35.1 Village DTN** | Village store-and-forward: payload SHA-256, TTL, hop-limit, custody, integrity-gated USB mule, mesh hop-forward sim (`skycache dtn`); not Starlink; not RFC 9171 - [CHANGELOG](CHANGELOG.md) |
+| **1.35.2 Portal polish** | Local portal field names, keyboard focus, bottom bar that wraps on a narrow phone, hub-fresh portal shell with an offline fallback. Features card prints 1.35.2. DTN unchanged - **current** - [CHANGELOG](CHANGELOG.md) |
 
 ## Tech stack
 
